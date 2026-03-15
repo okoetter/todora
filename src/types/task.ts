@@ -8,3 +8,11 @@ export type Task = {
   tags: string[]
   order: number
 }
+
+export type TaskStore = {
+  version: 1
+  tasks: Task[]
+  sync: {
+    lastSyncedAt: string | null
+  }
+}
