@@ -27,17 +27,6 @@ const completedTaskCount = computed(() => tasks.value.filter((task) => task.done
 </template>
 
 <style scoped>
-:global(body) {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f4f6;
-  color: #111827;
-}
-
-:global(*) {
-  box-sizing: border-box;
-}
-
 .app-shell {
   min-height: 100vh;
   padding: 48px 20px;
