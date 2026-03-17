@@ -1,8 +1,8 @@
 <script setup lang="ts">
 defineProps<{
-  taskCount: number
-  completedTaskCount: number
-}>()
+  taskCount: number;
+  completedTaskCount: number;
+}>();
 </script>
 
 <template>

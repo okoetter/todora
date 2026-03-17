@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import type { Task } from '../../types/task'
-import TaskItem from './TaskItem.vue'
+import type { AppSettings } from "../../types/settings";
+import type { Task } from "../../types/task";
+import TaskItem from "./TaskItem.vue";
 
 defineProps<{
-  tasks: Task[]
-}>()
+  tasks: Task[];
+  dueDateFormat: AppSettings["dueDateFormat"];
+}>();
 </script>
 
 <template>
   <ul class="task-list">
-    <TaskItem v-for="task in tasks" :key="task.id" :task="task" />
+    <TaskItem v-for="task in tasks" :key="task.id" :task="task" :due-date-format="dueDateFormat" />
   </ul>
 </template>
 

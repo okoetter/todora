@@ -1,9 +1,43 @@
 <script setup lang="ts">
-import type { Task } from '../../types/task'
+import { computed } from "vue";
 
-defineProps<{
-  task: Task
-}>()
+import type { AppSettings } from "../../types/settings";
+import type { Task } from "../../types/task";
+
+const props = defineProps<{
+  task: Task;
+  dueDateFormat: AppSettings["dueDateFormat"];
+}>();
+
+const formattedDueDate = computed(() => {
+  if (!props.task.dueDate) {
+    return null;
+  }
+
+  if (props.dueDateFormat === "iso") {
+    return props.task.dueDate;
+  }
+
+  const date = new Date(`${props.task.dueDate}T00:00:00`);
+
+  if (Number.isNaN(date.getTime())) {
+    return props.task.dueDate;
+  }
+
+  if (props.dueDateFormat === "long") {
+    return new Intl.DateTimeFormat(undefined, {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(date);
+  }
+
+  return new Intl.DateTimeFormat(undefined, {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  }).format(date);
+});
 </script>
 
 <template>
@@ -14,7 +48,7 @@ defineProps<{
       <div class="task-row__content">
         <div class="task-row__topline">
           <span class="task-row__title">{{ task.title }}</span>
-          <span v-if="task.dueDate" class="task-row__due-date">{{ task.dueDate }}</span>
+          <span v-if="formattedDueDate" class="task-row__due-date">{{ formattedDueDate }}</span>
         </div>
 
         <ul v-if="task.tags.length > 0" class="tag-list">
