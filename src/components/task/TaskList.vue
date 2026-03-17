@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Task } from '../../types/task'
-import TaskListItem from './TaskListItem.vue'
+import TaskItem from './TaskItem.vue'
 
 defineProps<{
   tasks: Task[]
@@ -9,7 +9,7 @@ defineProps<{
 
 <template>
   <ul class="task-list">
-    <TaskListItem v-for="task in tasks" :key="task.id" :task="task" />
+    <TaskItem v-for="task in tasks" :key="task.id" :task="task" />
   </ul>
 </template>
 
